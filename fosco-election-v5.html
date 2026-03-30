@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="FOSCO E-Vote"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0C1410"/>
+<meta name="description" content="Official FOSCO Electoral Commission voting platform"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFBNkIzQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwQzRBMjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRThCRjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0M4OTczQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpbmUiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6cmdiYSgyNTUsMjU1LDI1NSwwLjEyKSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYmEoMjU1LDI1NSwyNTUsMCkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0icmdiYSgwLDAsMCwwLjQpIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIgZmlsbD0idXJsKCNiZykiLz4KCiAgPCEtLSBTaGluZSBvdmVybGF5IC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgoKICA8IS0tIE91dGVyIGdvbGQgcmluZyBib3JkZXIgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iNDc2IiBoZWlnaHQ9IjQ3NiIgcng9Ijk2IiByeT0iOTYiCiAgICBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gSW5uZXIgZGVjb3JhdGl2ZSByaW5nIC0tPgogIDxyZWN0IHg9IjM4IiB5PSIzOCIgd2lkdGg9IjQzNiIgaGVpZ2h0PSI0MzYiIHJ4PSI4MCIgcnk9IjgwIgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4yIi8+CgogIDwhLS0gQmFsbG90IC8gc2hpZWxkIHNoYXBlIC0tPgogIDxwYXRoIGQ9Ik0yNTYgOTAgTDM0MCAxMjAgTDM0MCAyNjAgUTM0MCAzNDAgMjU2IDM5MCBRMTcyIDM0MCAxNzIgMjYwIEwxNzIgMTIwIFoiCiAgICBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8IS0tIENoZWNrbWFyayBpbnNpZGUgc2hpZWxkIC0tPgogIDxwb2x5bGluZSBwb2ludHM9IjIxMCwyNDggMjQyLDI4MiAzMDIsMjA1IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjIyIgogICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KCiAgPCEtLSBGT1NDTyB0ZXh0IC0tPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDQ4IgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ1cmwoI2dvbGQpIgogICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgIGxldHRlci1zcGFjaW5nPSI2Ij5GT1NDTzwvdGV4dD4KCiAgPCEtLSBUaGluIGdvbGQgbGluZSB1bmRlciB0ZXh0IC0tPgogIDxsaW5lIHgxPSIxMzAiIHkxPSI0NjIiIHgyPSIzODIiIHkyPSI0NjIiCiAgICBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gRS1WT1RFIHN1YnRleHQgLS0+CiAgPHRleHQgeD0iMjU2IiB5PSI0OTAiCiAgICBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIgogICAgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjQwMCIKICAgIGZpbGw9InJnYmEoMjMyLDE5MSwxMTQsMC43KSIKICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICBsZXR0ZXItc3BhY2luZz0iOCI+RS1WT1RFPC90ZXh0PgoKICA8IS0tIFNtYWxsIGRlY29yYXRpdmUgZG90cyAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNTYiIHI9IjUiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0idXJsKCNnb2xkKSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNjgiIHI9IjQiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+Cg=="/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFBNkIzQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwQzRBMjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRThCRjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0M4OTczQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpbmUiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6cmdiYSgyNTUsMjU1LDI1NSwwLjEyKSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYmEoMjU1LDI1NSwyNTUsMCkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0icmdiYSgwLDAsMCwwLjQpIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIgZmlsbD0idXJsKCNiZykiLz4KCiAgPCEtLSBTaGluZSBvdmVybGF5IC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgoKICA8IS0tIE91dGVyIGdvbGQgcmluZyBib3JkZXIgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iNDc2IiBoZWlnaHQ9IjQ3NiIgcng9Ijk2IiByeT0iOTYiCiAgICBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gSW5uZXIgZGVjb3JhdGl2ZSByaW5nIC0tPgogIDxyZWN0IHg9IjM4IiB5PSIzOCIgd2lkdGg9IjQzNiIgaGVpZ2h0PSI0MzYiIHJ4PSI4MCIgcnk9IjgwIgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4yIi8+CgogIDwhLS0gQmFsbG90IC8gc2hpZWxkIHNoYXBlIC0tPgogIDxwYXRoIGQ9Ik0yNTYgOTAgTDM0MCAxMjAgTDM0MCAyNjAgUTM0MCAzNDAgMjU2IDM5MCBRMTcyIDM0MCAxNzIgMjYwIEwxNzIgMTIwIFoiCiAgICBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8IS0tIENoZWNrbWFyayBpbnNpZGUgc2hpZWxkIC0tPgogIDxwb2x5bGluZSBwb2ludHM9IjIxMCwyNDggMjQyLDI4MiAzMDIsMjA1IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjIyIgogICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KCiAgPCEtLSBGT1NDTyB0ZXh0IC0tPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDQ4IgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ1cmwoI2dvbGQpIgogICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgIGxldHRlci1zcGFjaW5nPSI2Ij5GT1NDTzwvdGV4dD4KCiAgPCEtLSBUaGluIGdvbGQgbGluZSB1bmRlciB0ZXh0IC0tPgogIDxsaW5lIHgxPSIxMzAiIHkxPSI0NjIiIHgyPSIzODIiIHkyPSI0NjIiCiAgICBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gRS1WT1RFIHN1YnRleHQgLS0+CiAgPHRleHQgeD0iMjU2IiB5PSI0OTAiCiAgICBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIgogICAgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjQwMCIKICAgIGZpbGw9InJnYmEoMjMyLDE5MSwxMTQsMC43KSIKICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICBsZXR0ZXItc3BhY2luZz0iOCI+RS1WT1RFPC90ZXh0PgoKICA8IS0tIFNtYWxsIGRlY29yYXRpdmUgZG90cyAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNTYiIHI9IjUiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0idXJsKCNnb2xkKSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNjgiIHI9IjQiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+Cg=="/>
+<title>FOSCO Electoral Commission</title>
+<link rel="manifest" id="pwa-manifest"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1A6B3C;--green2:#228B4E;--gold:#C8973A;--gold-lt:#E8BF72;
+  --dark:#0C1410;--dark2:#111D16;--dark3:#182419;
+  --card:#1A2B1E;--border:rgba(200,151,58,0.18);--border2:rgba(255,255,255,0.07);
+  --text:#EDF2EC;--muted:#7A9B82;--success:#2ECC71;--danger:#E74C3C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 0%,rgba(26,107,60,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 100%,rgba(200,151,58,.10) 0%,transparent 60%),
+    repeating-linear-gradient(60deg,transparent,transparent 60px,rgba(255,255,255,.012) 60px,rgba(255,255,255,.012) 61px);
+}
+.page{display:none;position:relative;z-index:1;animation:fadeUp .4s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:15px 36px;background:rgba(12,20,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-logo{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:#fff}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold-lt);font-weight:700}
+.brand-sub{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.live-pill{display:flex;align-items:center;gap:7px;padding:6px 15px;border-radius:30px;font-size:12px;font-weight:600}
+.pill-live{background:rgba(26,107,60,.2);border:1px solid rgba(46,204,113,.3);color:#56E092}
+.pill-closed{background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.3);color:#FF7B6B}
+.pill-soon{background:rgba(200,151,58,.15);border:1px solid rgba(200,151,58,.3);color:var(--gold-lt)}
+.live-dot{width:7px;height:7px;border-radius:50%;animation:blink 1.8s infinite}
+.dot-green{background:#2ECC71}.dot-red{background:#E74C3C}.dot-gold{background:var(--gold)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Outfit',sans-serif;transition:all .25s}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,60,.45)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--dark)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,151,58,.4)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-lt)}
+.btn-danger{background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.3);color:#E74C3C}
+.btn-danger:hover{background:rgba(231,76,60,.25)}
+.btn-sm{padding:9px 18px;font-size:13px}
+.btn-block{width:100%;justify-content:center}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* INPUTS */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:var(--dark2);border:1px solid var(--border2);border-radius:10px;padding:13px 15px;color:var(--text);font-size:15px;font-family:'Outfit',sans-serif;outline:none;transition:border-color .25s}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field textarea{resize:vertical;min-height:80px;font-size:14px}
+.field input[type=datetime-local]{color-scheme:dark}
+
+/* ALERTS */
+.alert{display:none;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:16px;line-height:1.5}
+.alert.show{display:block}
+.alert-err{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.3);color:#FF7B6B}
+.alert-ok{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:#56E092}
+.alert-warn{background:rgba(200,151,58,.1);border:1px solid rgba(200,151,58,.3);color:var(--gold-lt)}
+
+/* LAYOUT */
+.center-wrap{min-height:calc(100vh - 73px);display:flex;align-items:center;justify-content:center;padding:36px 20px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px 40px;width:100%;max-width:440px}
+.box-icon{font-size:44px;margin-bottom:16px}
+.box h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px}
+.box p{color:var(--muted);font-size:14px;margin-bottom:26px;line-height:1.6}
+
+/* HOME */
+.hero{max-width:780px;margin:0 auto;padding:60px 24px 36px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,107,60,.15);border:1px solid rgba(46,204,113,.2);padding:7px 20px;border-radius:30px;font-size:11px;color:#56E092;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,62px);line-height:1.05;font-weight:700;color:#fff;margin-bottom:10px}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto 30px}
+
+/* ── ELECTION STATUS BANNER ── */
+.election-banner{
+  max-width:700px;margin:0 auto 32px;
+  border-radius:16px;padding:24px 28px;
+  border:1px solid var(--border);
+}
+.eb-live{background:rgba(26,107,60,.12);border-color:rgba(46,204,113,.25)}
+.eb-soon{background:rgba(200,151,58,.08);border-color:rgba(200,151,58,.25)}
+.eb-closed{background:rgba(231,76,60,.08);border-color:rgba(231,76,60,.2)}
+.eb-unset{background:rgba(255,255,255,.03);border-color:var(--border2)}
+
+.eb-status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.eb-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:6px}
+.eb-schedule{font-size:13px;color:var(--muted);margin-bottom:16px}
+.eb-schedule strong{color:var(--text)}
+
+/* COUNTDOWN */
+.countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cd-unit{
+  background:var(--dark2);border:1px solid var(--border2);
+  border-radius:12px;padding:14px 18px;text-align:center;min-width:70px;
+}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1}
+.cd-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.cd-unit.urgent .cd-num{color:#E74C3C;animation:pulse-red .8s infinite}
+@keyframes pulse-red{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* STAT STRIP */
+.stat-strip{display:flex;justify-content:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:680px;margin:0 auto 44px}
+.stat-item{flex:1;min-width:120px;padding:20px;text-align:center;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold)}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:13px;padding:0 20px 60px;max-width:880px;margin:0 auto}
+.feat{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:22px;transition:border-color .3s,transform .3s}
+.feat:hover{border-color:var(--gold);transform:translateY(-4px)}
+.feat-icon{font-size:26px;margin-bottom:10px}
+.feat-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ID HINT */
+.fmt-hint{background:rgba(200,151,58,.07);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:12px;color:var(--muted);line-height:2}
+.fmt-hint strong{color:var(--gold-lt);font-family:monospace;font-size:13px}
+
+/* BALLOT */
+.ballot-wrap{max-width:860px;margin:0 auto;padding:36px 20px 80px}
+.ballot-wrap h2{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:8px}
+.voter-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(26,107,60,.15);border:1px solid rgba(46,204,113,.2);padding:6px 14px;border-radius:20px;font-size:13px;color:#56E092;margin-bottom:14px;user-select:none;-webkit-user-select:none}
+/* SECURITY — no text selection on ballot */
+#page-ballot .cand-name,#page-ballot .cand-info,#page-ballot .voter-chip,#page-ballot .pos-head{user-select:none;-webkit-user-select:none}
+/* MOBILE TOUCH */
+*{-webkit-tap-highlight-color:transparent}
+.btn,.cand-row,.tab,.toggle,.admin-thumb{touch-action:manipulation}
+.prog-lbl{font-size:12px;color:var(--muted);margin-bottom:7px}
+.prog-track{background:var(--dark3);border-radius:8px;height:6px;overflow:hidden;margin-bottom:30px}
+.prog-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),#56E092);transition:width .5s}
+.pos-block{margin-bottom:38px}
+.pos-head{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:22px;padding-bottom:11px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.pos-tag{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;background:rgba(200,151,58,.15);color:var(--gold);padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}
+.cands-list{display:flex;flex-direction:column;gap:9px}
+.cand-row{display:flex;align-items:center;gap:14px;background:var(--dark2);border:2px solid var(--border2);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .2s;user-select:none}
+.cand-row:hover{border-color:rgba(200,151,58,.35);background:var(--dark3)}
+.cand-row.selected{border-color:var(--gold);background:rgba(200,151,58,.06)}
+.cand-tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all .2s}
+.cand-row.selected .cand-tick{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:700}
+.cand-photo{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s;position:relative}
+.cand-photo:hover{border-color:var(--gold)}
+.cand-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.photo-hint{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);font-size:8px;text-align:center;color:#fff;padding:2px 0;border-radius:0 0 50% 50%;font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:.5px}
+.cand-name{font-weight:600;font-size:15px}
+.cand-info{font-size:12px;color:var(--muted)}
+.cand-num{margin-left:auto;font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(255,255,255,.1);flex-shrink:0;padding-left:8px}
+
+/* PHOTO VIEWER */
+.photo-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:600;padding:20px;flex-direction:column;gap:16px}
+.photo-modal-bg.open{display:flex}
+.photo-modal-img{width:260px;height:260px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 60px rgba(200,151,58,.3)}
+.photo-modal-name{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;text-align:center}
+.photo-modal-info{font-size:13px;color:var(--muted);text-align:center}
+
+/* RESULTS */
+.results-wrap{max-width:880px;margin:0 auto;padding:36px 20px 80px}
+.results-wrap h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin-bottom:6px}
+.results-meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+.turnout-banner{background:rgba(200,151,58,.08);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin-bottom:30px;display:flex;gap:24px;flex-wrap:wrap}
+.tb-val{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);font-weight:700}
+.tb-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.res-section{margin-bottom:38px}
+.res-head{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:21px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.res-row{display:flex;align-items:center;gap:13px;background:var(--dark2);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.res-row.lead{border-color:rgba(200,151,58,.35);background:rgba(200,151,58,.05)}
+.rank-c{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.r1{background:var(--gold);color:var(--dark)}.r2{background:rgba(200,151,58,.2);color:var(--gold)}
+.r3{background:rgba(255,255,255,.08);color:var(--muted)}.rn{background:rgba(255,255,255,.04);color:var(--muted)}
+.res-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--border)}
+.res-photo-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700}
+.res-name{font-weight:600;font-size:14px;flex:1}
+.bar-wrap{flex:2;background:rgba(255,255,255,.05);border-radius:6px;height:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width 1.2s ease}
+.b1{background:linear-gradient(90deg,var(--gold),var(--gold-lt))}.b2{background:linear-gradient(90deg,#6B7280,#9CA3AF)}
+.b3{background:linear-gradient(90deg,#92400E,#B45309)}.bn{background:rgba(255,255,255,.12)}
+.res-pct{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);min-width:60px;text-align:right}
+.res-sub{font-size:11px;color:var(--muted);min-width:70px;text-align:right;line-height:1.4}
+
+/* ADMIN */
+.admin-wrap{max-width:960px;margin:0 auto;padding:36px 20px 80px}
+.admin-wrap>h2{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:6px}
+.tabs{display:flex;gap:4px;background:var(--dark2);border-radius:12px;padding:4px;margin-bottom:26px;width:fit-content;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .22s}
+.tab.active{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:13px;margin-bottom:26px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.stat-card h4{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.stat-card .big{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold);font-weight:700}
+.glass-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:18px}
+
+/* ELECTION SCHEDULE EDITOR */
+.schedule-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:20px}
+.schedule-card h3{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.schedule-card p{font-size:13px;color:var(--muted);margin-bottom:20px}
+.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.current-schedule{
+  background:var(--dark2);border:1px solid var(--border2);
+  border-radius:12px;padding:16px;margin-bottom:18px;font-size:13px;
+}
+.cs-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border2)}
+.cs-row:last-child{border-bottom:none}
+.cs-label{color:var(--muted)}
+.cs-val{color:var(--text);font-weight:500;font-family:monospace}
+.status-indicator{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.si-live{background:rgba(46,204,113,.15);color:#56E092}
+.si-closed{background:rgba(231,76,60,.15);color:#E74C3C}
+.si-soon{background:rgba(200,151,58,.15);color:var(--gold)}
+.si-unset{background:rgba(255,255,255,.08);color:var(--muted)}
+
+/* CANDIDATE PANEL */
+.cand-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.cand-panel>h3{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.cand-entry{display:flex;align-items:center;gap:12px;background:var(--dark2);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.admin-thumb{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;overflow:hidden;cursor:pointer;position:relative;border:2px solid var(--border2);transition:border-color .2s;text-decoration:none;box-sizing:border-box}
+.admin-thumb:hover{border-color:var(--gold)}
+.admin-thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.admin-thumb .cam-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:16px;border-radius:50%;opacity:0;transition:opacity .2s}
+.admin-thumb:hover .cam-overlay{opacity:1}
+.admin-thumb input[type=file]{display:none}
+.cname{flex:1;font-size:14px;font-weight:500}
+.cinfo-text{font-size:12px;color:var(--muted)}
+.rm-btn{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.2);color:#E74C3C;border-radius:7px;padding:6px 12px;cursor:pointer;font-size:12px;font-family:'Outfit',sans-serif;transition:background .2s;white-space:nowrap;flex-shrink:0}
+.rm-btn:hover{background:rgba(231,76,60,.28)}
+.add-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.add-row input{flex:1;min-width:110px;background:var(--dark2);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;font-family:'Outfit',sans-serif;outline:none}
+.add-row input:focus{border-color:var(--gold)}
+.add-row button{background:rgba(26,107,60,.25);border:1px solid rgba(46,204,113,.25);color:#56E092;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:13px;font-family:'Outfit',sans-serif;white-space:nowrap;transition:background .2s}
+.add-row button:hover{background:rgba(26,107,60,.4)}
+
+/* VOTERS TABLE */
+.vtable{width:100%;border-collapse:collapse;font-size:13px}
+.vtable th{text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--border)}
+.vtable td{padding:11px 12px;border-bottom:1px solid var(--border2)}
+.v-yes{color:var(--success);font-weight:600}.v-no{color:var(--muted)}
+.gbadge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.g-jhs{background:rgba(31,111,235,.15);color:#60A5FA}
+.g-pri{background:rgba(200,151,58,.15);color:var(--gold)}
+
+/* TOGGLE */
+.tog-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tog-lbl{font-size:14px;font-weight:500}
+.toggle{width:48px;height:26px;border-radius:13px;background:var(--dark3);cursor:pointer;position:relative;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .3s}
+.toggle.on::after{left:25px}
+
+/* MODALS */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:500;padding:20px}
+.modal-bg.open{display:flex;animation:fadeUp .25s ease}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:38px;max-width:460px;width:100%;text-align:center}
+.modal-box h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:10px}
+.modal-box p{color:var(--muted);margin-bottom:26px;line-height:1.6;font-size:14px}
+.modal-icon{font-size:48px;margin-bottom:14px}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* CLOSED / DENIED */
+.center-page{min-height:calc(100vh - 73px);display:flex;align-items:center;justify-content:center;padding:36px 20px}
+.info-box{background:var(--card);border-radius:20px;padding:44px 40px;width:100%;max-width:440px;text-align:center}
+
+/* CONF */
+.conf-id-box{background:rgba(200,151,58,.08);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0 26px;text-align:center}
+.conf-id-box .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.conf-id-box .code{font-family:monospace;font-size:19px;color:var(--gold-lt)}
+
+@media(max-width:600px){
+  nav{padding:12px 16px}
+  .box,.info-box{padding:30px 22px}
+  .ballot-wrap,.results-wrap,.admin-wrap{padding:22px 14px 60px}
+  .bar-wrap{display:none}
+  .schedule-grid{grid-template-columns:1fr}
+  .tabs{width:100%}.tab{flex:1;text-align:center;padding:8px 6px;font-size:11px}
+  .countdown{gap:8px}.cd-unit{padding:10px 12px;min-width:58px}.cd-num{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">
+    <div class="brand-logo" style="background:none;border:none;padding:0;overflow:hidden"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFBNkIzQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwQzRBMjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRThCRjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0M4OTczQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpbmUiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6cmdiYSgyNTUsMjU1LDI1NSwwLjEyKSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYmEoMjU1LDI1NSwyNTUsMCkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0icmdiYSgwLDAsMCwwLjQpIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIgZmlsbD0idXJsKCNiZykiLz4KCiAgPCEtLSBTaGluZSBvdmVybGF5IC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgoKICA8IS0tIE91dGVyIGdvbGQgcmluZyBib3JkZXIgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iNDc2IiBoZWlnaHQ9IjQ3NiIgcng9Ijk2IiByeT0iOTYiCiAgICBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gSW5uZXIgZGVjb3JhdGl2ZSByaW5nIC0tPgogIDxyZWN0IHg9IjM4IiB5PSIzOCIgd2lkdGg9IjQzNiIgaGVpZ2h0PSI0MzYiIHJ4PSI4MCIgcnk9IjgwIgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4yIi8+CgogIDwhLS0gQmFsbG90IC8gc2hpZWxkIHNoYXBlIC0tPgogIDxwYXRoIGQ9Ik0yNTYgOTAgTDM0MCAxMjAgTDM0MCAyNjAgUTM0MCAzNDAgMjU2IDM5MCBRMTcyIDM0MCAxNzIgMjYwIEwxNzIgMTIwIFoiCiAgICBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8IS0tIENoZWNrbWFyayBpbnNpZGUgc2hpZWxkIC0tPgogIDxwb2x5bGluZSBwb2ludHM9IjIxMCwyNDggMjQyLDI4MiAzMDIsMjA1IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjIyIgogICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KCiAgPCEtLSBGT1NDTyB0ZXh0IC0tPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDQ4IgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ1cmwoI2dvbGQpIgogICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgIGxldHRlci1zcGFjaW5nPSI2Ij5GT1NDTzwvdGV4dD4KCiAgPCEtLSBUaGluIGdvbGQgbGluZSB1bmRlciB0ZXh0IC0tPgogIDxsaW5lIHgxPSIxMzAiIHkxPSI0NjIiIHgyPSIzODIiIHkyPSI0NjIiCiAgICBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gRS1WT1RFIHN1YnRleHQgLS0+CiAgPHRleHQgeD0iMjU2IiB5PSI0OTAiCiAgICBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIgogICAgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjQwMCIKICAgIGZpbGw9InJnYmEoMjMyLDE5MSwxMTQsMC43KSIKICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICBsZXR0ZXItc3BhY2luZz0iOCI+RS1WT1RFPC90ZXh0PgoKICA8IS0tIFNtYWxsIGRlY29yYXRpdmUgZG90cyAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNTYiIHI9IjUiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0idXJsKCNnb2xkKSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNjgiIHI9IjQiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+Cg==" style="width:100%;height:100%;border-radius:50%;object-fit:cover"/></div>
+    <div>
+      <div class="brand-name">FOSCO E-Vote</div>
+      <div class="brand-sub">Electoral Commission · Foso College of Education</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="live-pill" id="nav-pill">
+      <div class="live-dot dot-gold" id="nav-dot"></div>
+      <span id="nav-status">Loading…</span>
+    </div>
+  </div>
+</nav>
+
+<!-- SINGLE PERSISTENT PHOTO FILE INPUT - works on Android & iOS -->
+<input type="file" id="global-photo-input" accept="image/*"
+  style="position:fixed;top:-9999px;left:-9999px;opacity:0;width:1px;height:1px"
+  onchange="handleGlobalPhotoChange(event)"/>
+
+<!-- SECURITY LOCKDOWN OVERLAY -->
+<div id="security-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px">
+  <div style="font-size:60px;margin-bottom:20px">🔒</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#E74C3C;margin-bottom:12px">Security Alert</h2>
+  <p style="color:#7A9B82;font-size:14px;line-height:1.7;max-width:360px">Unauthorised activity detected. Your session has been terminated and reported. Please contact the Electoral Commission.</p>
+  <div style="margin-top:30px">
+    <button onclick="document.getElementById('security-overlay').style.display='none';window.location.reload();" style="background:transparent;border:1px solid rgba(200,151,58,.3);color:var(--gold-lt,#E8BF72);border-radius:10px;padding:12px 28px;cursor:pointer;font-family:Outfit,sans-serif;font-size:14px">Return to Home</button>
+  </div>
+</div>
+
+<!-- PWA INSTALL BANNER (Android) -->
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:#1A2B1E;border-top:1px solid rgba(200,151,58,.25);padding:14px 20px;align-items:center;gap:14px;flex-wrap:wrap">
+  <div style="flex:1;min-width:180px">
+    <div style="font-weight:600;font-size:14px">Install FOSCO E-Vote</div>
+    <div style="font-size:12px;color:#7A9B82">Add to home screen for quick access</div>
+  </div>
+  <button onclick="installPWA()" style="background:linear-gradient(135deg,#1A6B3C,#228B4E);color:#fff;border:none;border-radius:10px;padding:10px 22px;cursor:pointer;font-family:Outfit,sans-serif;font-size:13px;font-weight:600">Install App</button>
+  <button onclick="document.getElementById('install-banner').style.display='none'" style="background:transparent;border:1px solid rgba(255,255,255,.1);color:#7A9B82;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:Outfit,sans-serif;font-size:13px">Later</button>
+</div>
+
+<!-- iOS INSTALL HINT (shown only on Safari iOS) -->
+<div id="ios-hint" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:#1A2B1E;border-top:1px solid rgba(200,151,58,.25);padding:16px 20px;text-align:center">
+  <div style="font-size:13px;color:#E8BF72;font-weight:600;margin-bottom:4px">📲 Install on iPhone</div>
+  <div style="font-size:12px;color:#7A9B82">Tap <strong style="color:#fff">Share</strong> → <strong style="color:#fff">Add to Home Screen</strong></div>
+  <button onclick="document.getElementById('ios-hint').style.display='none'" style="margin-top:10px;background:transparent;border:1px solid rgba(255,255,255,.1);color:#7A9B82;border-radius:8px;padding:7px 18px;cursor:pointer;font-family:Outfit,sans-serif;font-size:12px">Dismiss</button>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="eyebrow">⚖️ &nbsp;Free · Fair · Transparent · Final</div>
+    <h1>FOSCO<br/><span>Electoral Commission</span></h1>
+    <p class="hero-sub">The official digital voting platform for Foso College of Education. Secure, anonymous, and one vote per student — always.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+      <button class="btn btn-green" id="vote-btn" onclick="goToVote()">🗳️ &nbsp;Vote Now</button>
+      <button class="btn btn-gold" onclick="goTo('page-results')">📊 &nbsp;Live Results</button>
+      <button class="btn btn-outline btn-sm" onclick="goTo('page-admin-login')" style="opacity:.5;font-size:12px">Admin</button>
+    </div>
+  </div>
+
+  <!-- ELECTION STATUS BANNER -->
+  <div style="padding:0 20px">
+    <div class="election-banner eb-unset" id="election-banner">
+      <div class="eb-status" id="eb-status-row">
+        <div class="live-dot dot-gold" id="eb-dot"></div>
+        <span id="eb-status-text">Loading…</span>
+      </div>
+      <div class="eb-title" id="eb-title">FOSCO Student Representative Council Election</div>
+      <div class="eb-schedule" id="eb-schedule">Checking election schedule…</div>
+      <div class="countdown" id="countdown-wrap" style="display:none">
+        <div class="cd-unit" id="cd-days"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit" id="cd-hours"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-unit" id="cd-mins"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-unit" id="cd-secs"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 20px;margin-top:20px">
+    <div class="stat-strip">
+      <div class="stat-item"><div class="stat-val" id="h-reg">0</div><div class="stat-lbl">Registered</div></div>
+      <div class="stat-item"><div class="stat-val" id="h-voted">0</div><div class="stat-lbl">Voted</div></div>
+      <div class="stat-item"><div class="stat-val" id="h-turnout">0%</div><div class="stat-lbl">Turnout</div></div>
+      <div class="stat-item"><div class="stat-val">9</div><div class="stat-lbl">Positions</div></div>
+    </div>
+  </div>
+
+  <div class="feature-grid" style="margin-top:20px">
+    <div class="feat"><div class="feat-icon">🪪</div><div class="feat-title">Auto-Registration</div><div class="feat-desc">Type your Student ID — new students are registered on the spot before voting.</div></div>
+    <div class="feat"><div class="feat-icon">📸</div><div class="feat-title">Candidate Photos</div><div class="feat-desc">Tap any candidate photo to view it clearly before you vote.</div></div>
+    <div class="feat"><div class="feat-icon">⏰</div><div class="feat-title">Timed Election</div><div class="feat-desc">Voting opens and closes automatically at the scheduled date and time.</div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div class="feat-title">Vote Once, Final</div><div class="feat-desc">Your ID is sealed after submission. No second votes, no changes.</div></div>
+    <div class="feat"><div class="feat-icon">🚫</div><div class="feat-title">Level 400 Exempt</div><div class="feat-desc">2022 badge (Year 4) students are automatically blocked from voting.</div></div>
+    <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">Percentage Results</div><div class="feat-desc">Results shown as % of total votes cast — clean and easy to read.</div></div>
+  </div>
+</div>
+
+<!-- ═══ ELECTION CLOSED PAGE ═══ -->
+<div class="page" id="page-closed">
+  <div class="center-page">
+    <div class="info-box" style="border:1px solid rgba(231,76,60,.25)">
+      <div style="font-size:52px;margin-bottom:16px">🔒</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:12px">Voting is Closed</h2>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:10px" id="closed-msg">The election period has ended.</p>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:28px" id="closed-schedule"></p>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="goTo('page-results')">📊 View Results</button>
+        <button class="btn btn-outline" onclick="goTo('page-home')">← Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ELECTION NOT STARTED YET ═══ -->
+<div class="page" id="page-not-started">
+  <div class="center-page">
+    <div class="info-box" style="border:1px solid rgba(200,151,58,.25)">
+      <div style="font-size:52px;margin-bottom:16px">⏳</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:12px">Election Not Yet Open</h2>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:10px">Voting has not started yet. Please come back at the scheduled time.</p>
+      <p style="color:var(--gold-lt);font-size:13px;font-weight:500;margin-bottom:28px" id="notstart-schedule"></p>
+      <button class="btn btn-outline" onclick="goTo('page-home')">← Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div class="page" id="page-login">
+  <div class="center-wrap">
+    <div class="box">
+      <div class="box-icon">🎓</div>
+      <h2>Student Login</h2>
+      <p>Enter your Student ID. New students are registered automatically, then vote right away.</p>
+      <div class="fmt-hint">
+        <div style="color:var(--gold-lt);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Student ID Format</div>
+        <strong>FSCE/JHS/25/0001</strong> — JHS · 2025 · Year 1<br/>
+        <strong>FSCE/JHS/24/0015</strong> — JHS · 2024 · Year 2<br/>
+        <strong>FSCE/JHS/23/0007</strong> — JHS · 2023 · Year 3<br/>
+        <strong>FSCE/PRI/24/0001</strong> — Primary · 2024<br/>
+        <span style="color:rgba(231,76,60,.7);font-size:11px">✗ 2022 badge (Year 4 / Level 400) — not eligible</span><br/>
+        <span style="color:rgba(200,151,58,.5);font-size:11px">* Last segment must be exactly 4 digits</span>
+      </div>
+      <div class="alert alert-err" id="login-err"></div>
+      <div class="field">
+        <label>Student ID</label>
+        <input type="text" id="sid" placeholder="FSCE/JHS/24/0001" autocomplete="off"
+          oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')checkID()"/>
+      </div>
+      <button class="btn btn-green btn-block" onclick="checkID()">Continue →</button>
+      <div style="margin-top:13px;text-align:center">
+        <button class="btn btn-outline btn-sm" onclick="goTo('page-home')">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACCESS DENIED ═══ -->
+<div class="page" id="page-denied">
+  <div class="center-page">
+    <div class="info-box" style="border:1px solid rgba(231,76,60,.3)">
+      <div style="font-size:52px;margin-bottom:16px">🚫</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:12px;color:#E74C3C">Access Denied</h2>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:28px">Your Student ID is not eligible to participate in this election.</p>
+      <button class="btn btn-outline" onclick="goTo('page-home')">← Return to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONFIRM REGISTER MODAL ═══ -->
+<div class="modal-bg" id="modal-register">
+  <div class="modal-box">
+    <div class="modal-icon">🪪</div>
+    <h3>New Student Detected</h3>
+    <p>The ID <strong id="new-id-display" style="color:var(--gold-lt);font-family:monospace"></strong> is not yet registered.<br/><br/>Register now and proceed to vote?</p>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeAllModals()">Cancel</button>
+      <button class="btn btn-green" onclick="registerAndVote()">Yes, Register Me →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BALLOT ═══ -->
+<div class="page" id="page-ballot">
+  <div class="ballot-wrap">
+    <h2>Your Ballot</h2>
+    <div class="voter-chip" id="voter-chip">👤 —</div>
+    <p style="color:var(--muted);font-size:13px;margin:12px 0 22px">Select <strong style="color:var(--gold-lt)">one candidate</strong> per position. Tap a photo to view it clearly. Complete all 9 to unlock Submit.</p>
+    <div class="prog-lbl" id="prog-lbl">0 of 9 positions selected</div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="ballot-body"></div>
+    <button class="btn btn-gold btn-block" id="submit-btn" onclick="openConfirm()" disabled>🗳️ &nbsp;Submit My Ballot</button>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px">⚠ Final — cannot be changed after submission.</p>
+  </div>
+</div>
+
+<!-- ═══ CONFIRM VOTE MODAL ═══ -->
+<div class="modal-bg" id="modal-confirm">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <h3>Confirm Your Ballot</h3>
+    <p>You are about to submit your vote. This is <strong style="color:#fff">permanent and cannot be reversed.</strong> Are you sure?</p>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="closeAllModals()">Go Back</button>
+      <button class="btn btn-gold" onclick="submitVote()">Yes, Submit Vote ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PHOTO VIEWER MODAL ═══ -->
+<div class="photo-modal-bg" id="modal-photo" onclick="closeAllModals()">
+  <img class="photo-modal-img" id="photo-modal-img" src="" alt="" style="display:none"/>
+  <div class="photo-modal-name" id="photo-modal-name"></div>
+  <div class="photo-modal-info" id="photo-modal-info"></div>
+  <button class="btn btn-outline btn-sm" style="margin-top:4px" onclick="closeAllModals()">Close</button>
+</div>
+
+<!-- ═══ SUCCESS ═══ -->
+<div class="page" id="page-success">
+  <div class="center-wrap">
+    <div class="box" style="text-align:center">
+      <div style="font-size:58px;margin-bottom:14px">🎉</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:10px">Vote Submitted!</h2>
+      <p>Your ballot has been recorded securely. Thank you for participating in FOSCO's democratic process.</p>
+      <div class="conf-id-box">
+        <div class="lbl">Confirmation Reference</div>
+        <div class="code" id="conf-ref">—</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="goTo('page-results')">📊 View Results</button>
+        <button class="btn btn-outline" onclick="goTo('page-home')">← Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RESULTS ═══ -->
+<div class="page" id="page-results">
+  <div class="results-wrap">
+    <h2>📊 Live Election Results</h2>
+    <p class="results-meta">Percentages calculated from total votes cast per position.</p>
+    <div class="turnout-banner" id="turnout-banner"></div>
+    <div id="results-body"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" onclick="goTo('page-home')">← Home</button>
+      <button class="btn btn-outline btn-sm" onclick="renderResults()">🔄 Refresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN LOGIN ═══ -->
+<div class="page" id="page-admin-login">
+  <div class="center-wrap">
+    <div class="box">
+      <div class="box-icon">🔐</div>
+      <h2>Admin Login</h2>
+      <p>Restricted to authorised Electoral Commission officials only.</p>
+      <div class="alert alert-err" id="adm-err"></div>
+      <div class="field"><label>Username</label><input type="text" id="adm-u" placeholder="admin" onkeydown="if(event.key==='Enter')loginAdmin()"/></div>
+      <div class="field"><label>Password</label><input type="password" id="adm-p" placeholder="••••••••" onkeydown="if(event.key==='Enter')loginAdmin()"/></div>
+      <button class="btn btn-gold btn-block" onclick="loginAdmin()">Login →</button>
+      <div style="margin-top:13px;text-align:center"><button class="btn btn-outline btn-sm" onclick="goTo('page-home')">← Back</button></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:18px;text-align:center" id="admin-login-hint">Default: admin / fosco2024 — change in Admin → Settings</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN PANEL ═══ -->
+<div class="page" id="page-admin">
+  <div class="admin-wrap">
+    <h2>⚙️ Admin Dashboard</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:22px">Foso College of Education — Electoral Commission Control Panel</p>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('t-overview',this)">Overview</div>
+      <div class="tab" onclick="switchTab('t-schedule',this)">📅 Schedule</div>
+      <div class="tab" onclick="switchTab('t-candidates',this)">Candidates</div>
+      <div class="tab" onclick="switchTab('t-voters',this)">Voters</div>
+      <div class="tab" onclick="switchTab('t-eligibility',this)">🎓 Eligibility</div>
+      <div class="tab" onclick="switchTab('t-settings',this)">Settings</div>
+    </div>
+
+    <div id="t-overview">
+      <div class="stats-grid" id="adm-stats"></div>
+      <div id="adm-mini-results"></div>
+    </div>
+
+    <!-- SCHEDULE TAB -->
+    <div id="t-schedule" style="display:none">
+      <div class="schedule-card">
+        <h3>📅 Election Schedule</h3>
+        <p>Set the opening and closing date/time for the election. Voting will open and close automatically at these times. Students will see a live countdown on the home page.</p>
+
+        <div class="current-schedule" id="current-schedule-display">
+          <div class="cs-row"><span class="cs-label">Status</span><span id="sched-status-badge">—</span></div>
+          <div class="cs-row"><span class="cs-label">Opens</span><span class="cs-val" id="sched-open-display">Not set</span></div>
+          <div class="cs-row"><span class="cs-label">Closes</span><span class="cs-val" id="sched-close-display">Not set</span></div>
+        </div>
+
+        <div class="schedule-grid">
+          <div class="field" style="margin-bottom:0">
+            <label>Election Opens (Date & Time)</label>
+            <input type="datetime-local" id="input-open"/>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Election Closes (Date & Time)</label>
+            <input type="datetime-local" id="input-close"/>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="saveSchedule()">💾 Save Schedule</button>
+          <button class="btn btn-danger btn-sm" onclick="clearSchedule()">✕ Clear Schedule</button>
+        </div>
+        <div class="alert alert-ok" id="sched-ok" style="margin-top:14px"></div>
+        <div class="alert alert-err" id="sched-err" style="margin-top:14px"></div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="font-size:15px;font-weight:600;margin-bottom:10px">⚡ Manual Override</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Force open or close voting regardless of the schedule. Overrides the timer.</p>
+        <div class="tog-row">
+          <div class="tog-lbl">Force Election Open (override timer)</div>
+          <div class="toggle" id="tog-force-open" onclick="toggleForceOpen(this)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-candidates" style="display:none">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:18px">Add/remove candidates and set their photos. <strong style='color:var(--gold-lt)'>Click the photo circle</strong> → paste an image URL (right-click any photo online → Copy image address → paste here).</p>
+      <div id="cand-panels"></div>
+    </div>
+
+    <div id="t-voters" style="display:none">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">All self-registered students and their voting status.</p>
+      <div style="overflow-x:auto"><table class="vtable">
+        <thead><tr><th>Student ID</th><th>Group</th><th>Badge</th><th>Status</th><th>Time Voted</th></tr></thead>
+        <tbody id="voters-tbody"></tbody>
+      </table></div>
+    </div>
+
+    <!-- ELIGIBILITY TAB -->
+    <div id="t-eligibility" style="display:none">
+      <div class="glass-card" style="max-width:600px;margin-bottom:18px">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:6px">📅 Eligible Badge Year Range</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Set which badge years can register and vote. Students outside this range are automatically denied. Update this every year — no need to rebuild the app.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="field" style="flex:1;min-width:120px;margin-bottom:0">
+            <label>From Year (2-digit)</label>
+            <input type="text" id="el-from" placeholder="e.g. 23" maxlength="2" style="font-family:monospace;font-size:18px;text-align:center"/>
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:4px;font-size:22px;color:var(--muted)">→</div>
+          <div class="field" style="flex:1;min-width:120px;margin-bottom:0">
+            <label>To Year (2-digit)</label>
+            <input type="text" id="el-to" placeholder="e.g. 25" maxlength="2" style="font-family:monospace;font-size:18px;text-align:center"/>
+          </div>
+        </div>
+        <div class="alert alert-warn" id="el-preview" style="display:block;margin-bottom:14px"></div>
+        <button class="btn btn-gold" onclick="saveYearRange()" style="margin-right:10px">💾 Save Year Range</button>
+        <div class="alert alert-ok" id="el-ok" style="margin-top:12px"></div>
+      </div>
+
+      <div class="glass-card" style="max-width:600px">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:6px">🔢 Student Number Limits</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:6px">Set the maximum student number for each group and badge year. If a student enters a number above the limit, they are denied. Set to <strong style="color:var(--gold-lt)">9999</strong> for no limit.</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:18px">Example: JHS/24 limit = 300 → ID <code style="color:var(--gold-lt)">FSCE/JHS/24/0301</code> is rejected.</p>
+        <div id="limits-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:18px"></div>
+        <button class="btn btn-gold" onclick="saveLimits()">💾 Save Limits</button>
+        <div class="alert alert-ok" id="limits-ok" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div id="t-settings" style="display:none">
+      <div class="glass-card" style="max-width:420px">
+        <h3 style="font-size:15px;font-weight:600;margin-bottom:20px">General Settings</h3>
+        <div class="tog-row"><div class="tog-lbl">Show Live Results Publicly</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="tog-row"><div class="tog-lbl">Show Exact Vote Counts in Results</div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0"/>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0">
+          <button class="btn btn-danger btn-sm" onclick="resetAll()">🗑 Reset All Votes</button>
+          <button class="btn btn-outline btn-sm" onclick="goTo('page-home')">← Exit Admin</button>
+        </div>
+      </div>
+
+      <!-- CHANGE ADMIN CREDENTIALS -->
+      <div class="glass-card" style="max-width:420px;margin-top:0">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:6px">🔑 Change Admin Login</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Update the username and password used to access this admin panel. Keep it safe — share only with authorised Electoral Commission officers.</p>
+        <div class="alert alert-ok" id="creds-ok"></div>
+        <div class="alert alert-err" id="creds-err"></div>
+        <div class="field">
+          <label>Current Password (to confirm)</label>
+          <input type="password" id="creds-current" placeholder="Enter current password"/>
+        </div>
+        <div class="field">
+          <label>New Username</label>
+          <input type="text" id="creds-newuser" placeholder="New username"/>
+        </div>
+        <div class="field">
+          <label>New Password</label>
+          <input type="password" id="creds-newpass" placeholder="New password (min 6 characters)"/>
+        </div>
+        <div class="field">
+          <label>Confirm New Password</label>
+          <input type="password" id="creds-confirm" placeholder="Repeat new password"/>
+        </div>
+        <button class="btn btn-gold" onclick="changeCredentials()">🔐 Update Login Credentials</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  POSITIONS
+// ══════════════════════════════════════════════
+const POSITIONS=[
+  {id:'president',     label:'President',                icon:'👑'},
+  {id:'vp',            label:'Vice President',           icon:'🌟'},
+  {id:'secretary',     label:'Secretary',                icon:'📋'},
+  {id:'treasurer',     label:'Treasurer',                icon:'💰'},
+  {id:'entertainment', label:'Entertainment Prefect',    icon:'🎭'},
+  {id:'cafeteria',     label:'Cafeteria Prefect',        icon:'🍽️'},
+  {id:'sports',        label:'Sports Prefect',           icon:'⚽'},
+  {id:'library',       label:'Library Prefect',          icon:'📚'},
+  {id:'pro',           label:'Public Relations Officer', icon:'📣'},
+];
+const AV_COLORS=['#1A6B3C','#7C3AED','#1D4ED8','#92400E','#BE185D','#065F46','#B45309','#1E3A5F','#6B2D0E'];
+// ── ELIGIBILITY CONFIG (set by admin) ──
+// yearFrom/yearTo are 2-digit strings e.g. '23','25'
+// limits: { 'JHS/24': 300, 'PRI/24': 150, ... }
+var ELIGIBILITY = {
+  yearFrom: '23',
+  yearTo:   '25',
+  limits: {
+    'JHS/25': 999, 'JHS/24': 999, 'JHS/23': 999,
+    'PRI/25': 999, 'PRI/24': 999, 'PRI/23': 999
+  }
+};
+
+function isYearEligible(yr){
+  var from = parseInt(ELIGIBILITY.yearFrom,10);
+  var to   = parseInt(ELIGIBILITY.yearTo,10);
+  var y    = parseInt(yr,10);
+  return y >= from && y <= to;
+}
+
+function getLimit(group, yr){
+  var key = group+'/'+yr;
+  return ELIGIBILITY.limits[key] !== undefined ? ELIGIBILITY.limits[key] : 999;
+}
+
+// ══════════════════════════════════════════════
+//  ELECTION SCHEDULE
+// ══════════════════════════════════════════════
+// Stored as JS Date objects (or null if not set)
+let SCHEDULE = {
+  open:  null,   // Date when voting opens
+  close: null,   // Date when voting closes
+  forceOpen: false  // manual override
+};
+
+// Returns: 'unset' | 'upcoming' | 'live' | 'closed'
+function electionStatus(){
+  if(SCHEDULE.forceOpen) return 'live';
+  const now=new Date();
+  if(!SCHEDULE.open || !SCHEDULE.close) return 'unset';
+  if(now < SCHEDULE.open)  return 'upcoming';
+  if(now >= SCHEDULE.open && now <= SCHEDULE.close) return 'live';
+  return 'closed';
+}
+
+function isVotingOpen(){return electionStatus()==='live';}
+
+function fmtDate(d){
+  if(!d)return 'Not set';
+  return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'})
+    +' at '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ══════════════════════════════════════════════
+//  COUNTDOWN TIMER ENGINE
+// ══════════════════════════════════════════════
+let countdownInterval=null;
+
+function startCountdownEngine(){
+  if(countdownInterval) clearInterval(countdownInterval);
+  countdownInterval=setInterval(tickCountdown, 1000);
+  tickCountdown(); // immediate first tick
+}
+
+function tickCountdown(){
+  const status=electionStatus();
+  const now=new Date();
+
+  // ── NAV PILL ──
+  const pill=document.getElementById('nav-pill');
+  const dot=document.getElementById('nav-dot');
+  const navTxt=document.getElementById('nav-status');
+  pill.className='live-pill';
+  if(status==='live'){
+    pill.classList.add('pill-live'); dot.className='live-dot dot-green';
+    navTxt.textContent='Election Live';
+  } else if(status==='upcoming'){
+    pill.classList.add('pill-soon'); dot.className='live-dot dot-gold';
+    navTxt.textContent='Opens Soon';
+  } else if(status==='closed'){
+    pill.classList.add('pill-closed'); dot.className='live-dot dot-red';
+    navTxt.textContent='Voting Closed';
+  } else {
+    pill.classList.add('pill-soon'); dot.className='live-dot dot-gold';
+    navTxt.textContent='Not Scheduled';
+  }
+
+  // ── HOME BANNER ──
+  const banner=document.getElementById('election-banner');
+  const ebStatus=document.getElementById('eb-status-row');
+  const ebStatusTxt=document.getElementById('eb-status-text');
+  const ebDot=document.getElementById('eb-dot');
+  const ebSchedule=document.getElementById('eb-schedule');
+  const cdWrap=document.getElementById('countdown-wrap');
+
+  banner.className='election-banner';
+
+  if(status==='live'){
+    banner.classList.add('eb-live');
+    ebDot.className='live-dot dot-green'; ebStatusTxt.textContent='ELECTION IS NOW OPEN';
+    ebStatusTxt.style.color='#56E092';
+    if(SCHEDULE.close){
+      ebSchedule.innerHTML=`Voting open from <strong>${fmtDate(SCHEDULE.open)}</strong> — closes <strong>${fmtDate(SCHEDULE.close)}</strong>`;
+      // countdown to close
+      const diff=SCHEDULE.close - now;
+      if(diff>0){
+        cdWrap.style.display='flex';
+        renderCountdown(diff, true);
+      } else {
+        cdWrap.style.display='none';
+      }
+    } else {
+      ebSchedule.textContent='Vote now — no closing time set.';
+      cdWrap.style.display='none';
+    }
+  } else if(status==='upcoming'){
+    banner.classList.add('eb-soon');
+    ebDot.className='live-dot dot-gold'; ebStatusTxt.textContent='VOTING OPENS SOON';
+    ebStatusTxt.style.color='var(--gold-lt)';
+    ebSchedule.innerHTML=`Opens <strong>${fmtDate(SCHEDULE.open)}</strong> — closes <strong>${fmtDate(SCHEDULE.close)}</strong>`;
+    const diff=SCHEDULE.open - now;
+    if(diff>0){cdWrap.style.display='flex'; renderCountdown(diff,false);}
+    else cdWrap.style.display='none';
+  } else if(status==='closed'){
+    banner.classList.add('eb-closed');
+    ebDot.className='live-dot dot-red'; ebStatusTxt.textContent='VOTING IS CLOSED';
+    ebStatusTxt.style.color='#FF7B6B';
+    ebSchedule.innerHTML=`Voting closed at <strong>${fmtDate(SCHEDULE.close)}</strong>. Results are available.`;
+    cdWrap.style.display='none';
+  } else {
+    banner.classList.add('eb-unset');
+    ebDot.className='live-dot dot-gold'; ebStatusTxt.textContent='ELECTION NOT YET SCHEDULED';
+    ebStatusTxt.style.color='var(--muted)';
+    ebSchedule.textContent='The Electoral Commission will announce the election date soon.';
+    cdWrap.style.display='none';
+  }
+
+  // ── VOTE BUTTON STATE ──
+  const voteBtn=document.getElementById('vote-btn');
+  if(voteBtn){
+    if(isVotingOpen()){
+      voteBtn.disabled=false; voteBtn.style.opacity='1';
+    } else {
+      voteBtn.disabled=false; // still clickable — shows message
+    }
+  }
+
+  // ── Update admin schedule tab if visible ──
+  updateAdminScheduleDisplay();
+}
+
+function renderCountdown(diffMs, urgent){
+  const total=Math.floor(diffMs/1000);
+  const d=Math.floor(total/86400);
+  const h=Math.floor((total%86400)/3600);
+  const m=Math.floor((total%3600)/60);
+  const s=total%60;
+  const pad=n=>String(n).padStart(2,'0');
+
+  document.getElementById('cd-d').textContent=pad(d);
+  document.getElementById('cd-h').textContent=pad(h);
+  document.getElementById('cd-m').textContent=pad(m);
+  document.getElementById('cd-s').textContent=pad(s);
+
+  // turn red/pulsing if under 1 hour and it's a closing countdown
+  const allUnits=['cd-days','cd-hours','cd-mins','cd-secs'];
+  allUnits.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){
+      el.classList.toggle('urgent', urgent && diffMs < 3600000);
+    }
+  });
+}
+
+// ══════════════════════════════════════════════
+//  SCHEDULE ADMIN FUNCTIONS
+// ══════════════════════════════════════════════
+function saveSchedule(){
+  const openVal=document.getElementById('input-open').value;
+  const closeVal=document.getElementById('input-close').value;
+  const ok=document.getElementById('sched-ok');
+  const err=document.getElementById('sched-err');
+  ok.classList.remove('show'); err.classList.remove('show');
+
+  if(!openVal||!closeVal){
+    err.textContent='⚠ Please set both an opening and closing date/time.';
+    err.classList.add('show'); return;
+  }
+  const openDate=new Date(openVal);
+  const closeDate=new Date(closeVal);
+  if(closeDate<=openDate){
+    err.textContent='❌ Closing time must be after opening time.';
+    err.classList.add('show'); return;
+  }
+  SCHEDULE.open=openDate;
+  SCHEDULE.close=closeDate;
+  ok.textContent=`✅ Schedule saved! Opens ${fmtDate(openDate)} — Closes ${fmtDate(closeDate)}`;
+  ok.classList.add('show');
+  updateAdminScheduleDisplay();
+  tickCountdown();
+}
+
+function clearSchedule(){
+  if(!confirm('Clear the election schedule?'))return;
+  SCHEDULE.open=null; SCHEDULE.close=null; SCHEDULE.forceOpen=false;
+  document.getElementById('input-open').value='';
+  document.getElementById('input-close').value='';
+  document.getElementById('tog-force-open').classList.remove('on');
+  updateAdminScheduleDisplay();
+  tickCountdown();
+}
+
+function toggleForceOpen(el){
+  el.classList.toggle('on');
+  SCHEDULE.forceOpen=el.classList.contains('on');
+  tickCountdown();
+}
+
+function updateAdminScheduleDisplay(){
+  const status=electionStatus();
+  const badges={
+    live:`<span class="status-indicator si-live">● Live</span>`,
+    upcoming:`<span class="status-indicator si-soon">● Opening Soon</span>`,
+    closed:`<span class="status-indicator si-closed">● Closed</span>`,
+    unset:`<span class="status-indicator si-unset">● Not Scheduled</span>`,
+  };
+  setText('sched-status-badge', '');
+  const el=document.getElementById('sched-status-badge');
+  if(el)el.innerHTML=badges[status]||badges.unset;
+  setText('sched-open-display',  fmtDate(SCHEDULE.open));
+  setText('sched-close-display', fmtDate(SCHEDULE.close));
+}
+
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+let CANDIDATES={
+  president:     [],
+  vp:            [],
+  secretary:     [],
+  treasurer:     [],
+  entertainment: [],
+  cafeteria:     [],
+  sports:        [],
+  library:       [],
+  pro:           [],
+};
+
+let VOTES={};
+POSITIONS.forEach(p=>{VOTES[p.id]={}});
+// No demo votes — all start at zero
+
+let VOTERS={};
+let ACTIVE_SESSIONS=new Set();
+let currentVoter=null, pendingID=null, selections={};
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  updateHomeStats();
+  if(id==='page-results') renderResults();
+  if(id==='page-admin')   renderAdmin();
+}
+
+function goToVote(){
+  const status=electionStatus();
+  if(status==='upcoming'){
+    setText('notstart-schedule', SCHEDULE.open ? 'Opens: '+fmtDate(SCHEDULE.open) : '');
+    goTo('page-not-started'); return;
+  }
+  if(status==='closed'){
+    setText('closed-msg','The election period has ended. Thank you for your participation.');
+    setText('closed-schedule', SCHEDULE.close ? 'Closed: '+fmtDate(SCHEDULE.close) : '');
+    goTo('page-closed'); return;
+  }
+  if(status==='unset'){
+    setText('notstart-schedule','No election date has been set yet. Please check back later.');
+    goTo('page-not-started'); return;
+  }
+  goTo('page-login');
+}
+
+// ══════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════
+function updateHomeStats(){
+  const reg=Object.keys(VOTERS).length;
+  const voted=Object.values(VOTERS).filter(v=>v.voted).length;
+  const pct=reg?Math.round(voted/reg*100)+'%':'0%';
+  setText('h-reg',reg);setText('h-voted',voted);setText('h-turnout',pct);
+}
+function setText(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
+function setHTML(id,v){const el=document.getElementById(id);if(el)el.innerHTML=v;}
+function showErr(el,msg){el.textContent=msg;el.classList.add('show');}
+function initials(n){return n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+
+// ══════════════════════════════════════════════
+//  ID VALIDATION & LOGIN
+// ══════════════════════════════════════════════
+const ID_REGEX=/^FSCE\/(JHS|PRI)\/\d{2}\/\d{4}$/;
+function validateID(id){return ID_REGEX.test(id);}
+function parseID(id){const p=id.split('/');return{group:p[1],year:p[2]};}
+function getYear(id){return id.split('/')[2];}
+
+function checkID(){
+  // Double-check voting is still open (could have closed while on login page)
+  if(!isVotingOpen()){
+    goToVote(); return;
+  }
+  const raw=document.getElementById('sid').value.trim().toUpperCase();
+  const errEl=document.getElementById('login-err');
+  errEl.classList.remove('show');
+
+  if(!raw){showErr(errEl,'⚠ Please enter your Student ID.');return;}
+
+  if(!validateID(raw)){
+    const parts=raw.split('/');
+    if(!raw.startsWith('FSCE/')) showErr(errEl,'❌ ID must start with FSCE/');
+    else if(!/^FSCE\/(JHS|PRI)\//.test(raw)) showErr(errEl,'❌ Group must be JHS or PRI — e.g. FSCE/JHS/24/0001');
+    else if(parts.length===4&&parts[3].length!==4) showErr(errEl,`❌ Student number must be exactly 4 digits — you entered "${parts[3]}" (${parts[3].length} digit${parts[3].length===1?'':'s'})`);
+    else showErr(errEl,'❌ Invalid format. Use FSCE/JHS/24/0001');
+    return;
+  }
+  var yr = getYear(raw);
+  var grp = raw.split('/')[1];
+  var num = parseInt(raw.split('/')[3], 10);
+
+  // Year range check
+  if(!isYearEligible(yr)){
+    document.getElementById('sid').value='';
+    goTo('page-denied'); return;
+  }
+
+  // Student number limit check
+  var limit = getLimit(grp, yr);
+  if(num > limit){
+    showErr(errEl,'🚫 Student number exceeds the registered limit for '+grp+'/'+yr+'. Contact the Electoral Commission.');
+    return;
+  }
+  if(ACTIVE_SESSIONS.has(raw)){showErr(errEl,'🔒 This ID is currently in an active session. Please wait.');return;}
+  if(VOTERS[raw]&&VOTERS[raw].voted){showErr(errEl,'🚫 You have already voted. Each student can only vote once.');return;}
+  if(VOTERS[raw]&&!VOTERS[raw].voted){startBallot(raw);return;}
+
+  pendingID=raw;
+  document.getElementById('new-id-display').textContent=raw;
+  document.getElementById('modal-register').classList.add('open');
+}
+
+function registerAndVote(){
+  const id=pendingID;
+  const p=parseID(id);
+  VOTERS[id]={voted:false,time:null,group:p.group,year:p.year};
+  pendingID=null;
+  closeAllModals();
+  startBallot(id);
+  updateHomeStats();
+}
+
+function startBallot(id){
+  currentVoter=id;selections={};
+  ACTIVE_SESSIONS.add(id);
+  document.getElementById('sid').value='';
+  setText('voter-chip','👤 '+id);
+  renderBallot();
+  goTo('page-ballot');
+}
+
+// ══════════════════════════════════════════════
+//  BALLOT
+// ══════════════════════════════════════════════
+function avatarEl(c,col,posId){
+  const div=document.createElement('div');
+  div.className='cand-photo';
+  if(c.photo){
+    const img=document.createElement('img');
+    img.src=c.photo;img.alt=c.name;div.appendChild(img);
+  } else {
+    div.style.cssText=`background:${col}22;color:${col}`;
+    div.textContent=initials(c.name);
+  }
+  const hint=document.createElement('div');
+  hint.className='photo-hint';
+  hint.textContent=c.photo?'VIEW':'+';
+  div.appendChild(hint);
+  div.addEventListener('click',function(e){e.stopPropagation();viewPhoto(posId,c.id);});
+  return div;
+}
+
+function renderBallot(){
+  selections={};
+  const body=document.getElementById('ballot-body');
+  body.innerHTML='';
+  POSITIONS.forEach((pos,pi)=>{
+    const cands=CANDIDATES[pos.id]||[];
+    const col=AV_COLORS[pi%AV_COLORS.length];
+    const block=document.createElement('div');
+    block.className='pos-block';
+
+    const head=document.createElement('div');
+    head.className='pos-head';
+    head.innerHTML=`${pos.icon} ${pos.label}<span class="pos-tag">Vote 1</span>`;
+    block.appendChild(head);
+
+    const list=document.createElement('div');
+    list.className='cands-list';
+
+    if(cands.length===0){
+      const msg=document.createElement('p');
+      msg.style.cssText='color:var(--muted);font-size:13px;padding:10px 0';
+      msg.textContent='No candidates registered for this position yet.';
+      list.appendChild(msg);
+    } else {
+      cands.forEach((c,ci)=>{
+        const row=document.createElement('div');
+        row.className='cand-row';
+        row.id=`cr-${pos.id}-${c.id}`;
+
+        const tick=document.createElement('div');
+        tick.className='cand-tick';
+        tick.id=`ck-${pos.id}-${c.id}`;
+        tick.addEventListener('click',()=>pick(pos.id,c.id));
+        row.appendChild(tick);
+
+        row.appendChild(avatarEl(c,col,pos.id));
+
+        const info=document.createElement('div');
+        info.style.flex='1';
+        info.innerHTML=`<div class="cand-name">${c.name}</div><div class="cand-info">${c.info}</div>`;
+        info.addEventListener('click',()=>pick(pos.id,c.id));
+        row.appendChild(info);
+
+        const num=document.createElement('div');
+        num.className='cand-num';num.textContent=ci+1;
+        num.addEventListener('click',()=>pick(pos.id,c.id));
+        row.appendChild(num);
+
+        list.appendChild(row);
+      });
+    }
+    block.appendChild(list);
+    body.appendChild(block);
+  });
+  updateProg();
+}
+
+function pick(posId,candId){
+  (CANDIDATES[posId]||[]).forEach(c=>{
+    const row=document.getElementById(`cr-${posId}-${c.id}`);
+    const tick=document.getElementById(`ck-${posId}-${c.id}`);
+    if(row)row.classList.remove('selected');
+    if(tick)tick.textContent='';
+  });
+  const row=document.getElementById(`cr-${posId}-${candId}`);
+  const tick=document.getElementById(`ck-${posId}-${candId}`);
+  if(row)row.classList.add('selected');
+  if(tick)tick.textContent='✓';
+  selections[posId]=candId;
+  updateProg();
+}
+
+function updateProg(){
+  const done=Object.keys(selections).length,total=POSITIONS.length;
+  setText('prog-lbl',`${done} of ${total} positions selected`);
+  document.getElementById('prog-fill').style.width=(done/total*100)+'%';
+  document.getElementById('submit-btn').disabled=done<total;
+}
+
+function viewPhoto(posId,candId){
+  const c=(CANDIDATES[posId]||[]).find(x=>x.id===candId);
+  if(!c)return;
+  const img=document.getElementById('photo-modal-img');
+  if(c.photo){img.src=c.photo;img.style.display='block';}
+  else img.style.display='none';
+  setText('photo-modal-name',c.name);
+  setText('photo-modal-info',c.info+(c.photo?'':' — No photo uploaded yet'));
+  document.getElementById('modal-photo').classList.add('open');
+}
+
+// ══════════════════════════════════════════════
+//  SUBMIT
+// ══════════════════════════════════════════════
+function openConfirm(){document.getElementById('modal-confirm').classList.add('open');}
+function closeAllModals(){
+  document.querySelectorAll('.modal-bg,.photo-modal-bg').forEach(m=>m.classList.remove('open'));
+}
+
+function submitVote(){
+  closeAllModals();
+  Object.entries(selections).forEach(([pos,cid])=>{VOTES[pos][cid]=(VOTES[pos][cid]||0)+1;});
+  VOTERS[currentVoter].voted=true;
+  VOTERS[currentVoter].time=new Date().toLocaleTimeString();
+  ACTIVE_SESSIONS.delete(currentVoter);
+  setText('conf-ref','FEC-'+Date.now().toString(36).toUpperCase());
+  updateHomeStats();
+  currentVoter=null;selections={};
+  goTo('page-success');
+}
+
+// ══════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════
+function renderResults(){
+  const reg=Object.keys(VOTERS).length;
+  const voted=Object.values(VOTERS).filter(v=>v.voted).length;
+  const tp=reg?Math.round(voted/reg*100):0;
+  setHTML('turnout-banner',`
+    <div class="tb-item"><div class="tb-val">${reg}</div><div class="tb-lbl">Registered</div></div>
+    <div class="tb-item"><div class="tb-val">${voted}</div><div class="tb-lbl">Voted</div></div>
+    <div class="tb-item"><div class="tb-val">${tp}%</div><div class="tb-lbl">Turnout</div></div>
+  `);
+  const body=document.getElementById('results-body');
+  body.innerHTML='';
+  const barC=['b1','b2','b3','bn'],rnkC=['r1','r2','r3','rn'];
+  POSITIONS.forEach((pos,pi)=>{
+    const col=AV_COLORS[pi%AV_COLORS.length];
+    const cands=(CANDIDATES[pos.id]||[]).map(c=>({name:c.name,votes:VOTES[pos.id][c.id]||0,photo:c.photo,col})).sort((a,b)=>b.votes-a.votes);
+    const total=cands.reduce((s,c)=>s+c.votes,0);
+    const rows=cands.map((c,i)=>{
+      const pct=total>0?(c.votes/total*100).toFixed(1):'0.0';
+      const bar=total>0?Math.round(c.votes/total*100):0;
+      const ph=c.photo?`<img class="res-photo" src="${c.photo}" alt="${c.name}"/>`:`<div class="res-photo-av" style="background:${c.col}22;color:${c.col}">${initials(c.name)}</div>`;
+      return `<div class="res-row ${i===0&&total>0?'lead':''}">
+        <div class="rank-c ${rnkC[Math.min(i,3)]}">${i+1}</div>${ph}
+        <div class="res-name">${c.name}${i===0&&total>0?' 👑':''}</div>
+        <div class="bar-wrap"><div class="bar-fill ${barC[Math.min(i,3)]}" style="width:${bar}%"></div></div>
+        <div class="res-pct">${pct}%</div>
+        <div class="res-sub">${c.votes}/${total}<br/>votes</div>
+      </div>`;
+    }).join('');
+    body.innerHTML+=`<div class="res-section"><div class="res-head">${pos.icon} ${pos.label}<span class="pos-tag">${total} votes</span></div>${rows||'<p style="color:var(--muted);font-size:13px">No votes yet.</p>'}</div>`;
+  });
+}
+
+// ══════════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════════
+// ── ADMIN CREDENTIALS (changeable) ──
+var ADMIN_USER = 'admin';
+var ADMIN_PASS = 'fosco2024';
+
+function loginAdmin(){
+  const u=document.getElementById('adm-u').value.trim();
+  const p=document.getElementById('adm-p').value.trim();
+  const err=document.getElementById('adm-err');
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    err.classList.remove('show');
+    document.getElementById('adm-u').value='';
+    document.getElementById('adm-p').value='';
+    goTo('page-admin');
+  } else showErr(err,'❌ Incorrect credentials.');
+}
+
+const TAB_IDS=['t-overview','t-schedule','t-candidates','t-voters','t-eligibility','t-settings'];
+function switchTab(id,el){
+  TAB_IDS.forEach(t=>{const e=document.getElementById(t);if(e)e.style.display='none';});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).style.display='block';
+  el.classList.add('active');
+  renderAdmin();
+}
+
+function renderEligibility(){
+  // populate year range inputs
+  var fromEl = document.getElementById('el-from');
+  var toEl   = document.getElementById('el-to');
+  if(fromEl) fromEl.value = ELIGIBILITY.yearFrom;
+  if(toEl)   toEl.value   = ELIGIBILITY.yearTo;
+  updateElPreview();
+  renderLimitsGrid();
+}
+
+function updateElPreview(){
+  var from = document.getElementById('el-from') ? document.getElementById('el-from').value.trim() : ELIGIBILITY.yearFrom;
+  var to   = document.getElementById('el-to')   ? document.getElementById('el-to').value.trim()   : ELIGIBILITY.yearTo;
+  var prev = document.getElementById('el-preview');
+  if(!prev) return;
+  if(!from||!to){ prev.textContent='Enter both years above.'; return; }
+  var years=[];
+  var f=parseInt(from,10), t=parseInt(to,10);
+  if(isNaN(f)||isNaN(t)||f>t){ prev.textContent='⚠ From year must be less than or equal to To year.'; return; }
+  for(var y=f;y<=t;y++) years.push("20"+String(y).padStart(2,'0'));
+  prev.innerHTML='✅ Eligible badge years: <strong style="color:var(--gold-lt)">'+years.join(', ')+'</strong><br/><span style="font-size:12px">All other years will be blocked.</span>';
+}
+
+// live preview as admin types
+document.addEventListener('input', function(e){
+  if(e.target && (e.target.id==='el-from'||e.target.id==='el-to')) updateElPreview();
+});
+
+function saveYearRange(){
+  var from = document.getElementById('el-from').value.trim();
+  var to   = document.getElementById('el-to').value.trim();
+  var ok   = document.getElementById('el-ok');
+  ok.classList.remove('show');
+  if(!from||!to||isNaN(parseInt(from))||isNaN(parseInt(to))){
+    ok.textContent='⚠ Please enter valid 2-digit years.';
+    ok.className='alert alert-err show'; return;
+  }
+  if(parseInt(from)>parseInt(to)){
+    ok.textContent='⚠ From year must be ≤ To year.';
+    ok.className='alert alert-err show'; return;
+  }
+  ELIGIBILITY.yearFrom=from;
+  ELIGIBILITY.yearTo=to;
+  // rebuild limits for new range
+  var newLimits={};
+  for(var y=parseInt(from);y<=parseInt(to);y++){
+    var yr=String(y).padStart(2,'0');
+    newLimits['JHS/'+yr] = ELIGIBILITY.limits['JHS/'+yr]||999;
+    newLimits['PRI/'+yr] = ELIGIBILITY.limits['PRI/'+yr]||999;
+  }
+  ELIGIBILITY.limits=newLimits;
+  ok.textContent='✅ Year range saved! Eligible: 20'+from+' to 20'+to;
+  ok.className='alert alert-ok show';
+  renderLimitsGrid();
+}
+
+function renderLimitsGrid(){
+  var grid=document.getElementById('limits-grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  var from=parseInt(ELIGIBILITY.yearFrom,10);
+  var to  =parseInt(ELIGIBILITY.yearTo,10);
+  if(isNaN(from)||isNaN(to)) return;
+  ['JHS','PRI'].forEach(function(grp){
+    for(var y=from;y<=to;y++){
+      var yr=String(y).padStart(2,'0');
+      var key=grp+'/'+yr;
+      var cur=ELIGIBILITY.limits[key]||999;
+      var card=document.createElement('div');
+      card.style.cssText='background:var(--dark2);border:1px solid var(--border2);border-radius:12px;padding:14px';
+      var lbl=document.createElement('div');
+      lbl.style.cssText='font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px';
+      lbl.textContent=grp+' · 20'+yr+' Badge';
+      var inp=document.createElement('input');
+      inp.type='number';inp.min='1';inp.max='9999';
+      inp.value=cur===999?'':cur;
+      inp.placeholder='9999 = no limit';
+      inp.id='limit-'+key.replace('/','_');
+      inp.style.cssText='width:100%;background:var(--dark3);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;color:var(--text);font-size:16px;font-family:Outfit,sans-serif;outline:none;text-align:center';
+      inp.addEventListener('focus',function(){this.style.borderColor='var(--gold)'});
+      inp.addEventListener('blur', function(){this.style.borderColor='var(--border2)'});
+      var hint=document.createElement('div');
+      hint.style.cssText='font-size:11px;color:var(--muted);margin-top:6px;text-align:center';
+      hint.textContent='Max student # for FSCE/'+grp+'/'+yr+'/XXXX';
+      card.appendChild(lbl);card.appendChild(inp);card.appendChild(hint);
+      grid.appendChild(card);
+    }
+  });
+}
+
+function saveLimits(){
+  var from=parseInt(ELIGIBILITY.yearFrom,10);
+  var to  =parseInt(ELIGIBILITY.yearTo,10);
+  var ok=document.getElementById('limits-ok');
+  ok.classList.remove('show');
+  ['JHS','PRI'].forEach(function(grp){
+    for(var y=from;y<=to;y++){
+      var yr=String(y).padStart(2,'0');
+      var key=grp+'/'+yr;
+      var el=document.getElementById('limit-'+key.replace('/','_'));
+      if(el){
+        var val=parseInt(el.value,10);
+        ELIGIBILITY.limits[key]=(!isNaN(val)&&val>0)?val:999;
+      }
+    }
+  });
+  ok.textContent='✅ Limits saved!';
+  ok.className='alert alert-ok show';
+}
+
+function renderAdmin(){
+  renderAdminStats();
+  renderMiniResults();
+  renderCandPanels();
+  renderVotersTable();
+  updateAdminScheduleDisplay();
+  renderEligibility();
+}
+
+function renderAdminStats(){
+  const reg=Object.keys(VOTERS).length;
+  const voted=Object.values(VOTERS).filter(v=>v.voted).length;
+  const pct=reg?Math.round(voted/reg*100)+'%':'0%';
+  const status=electionStatus();
+  const statusColors={live:'#56E092',upcoming:varGold,closed:'#FF7B6B',unset:'var(--muted)'};
+  setHTML('adm-stats',`
+    <div class="stat-card"><h4>Self-Registered</h4><div class="big">${reg}</div></div>
+    <div class="stat-card"><h4>Voted</h4><div class="big">${voted}</div></div>
+    <div class="stat-card"><h4>Turnout</h4><div class="big">${pct}</div></div>
+    <div class="stat-card"><h4>Positions</h4><div class="big">${POSITIONS.length}</div></div>
+  `);
+}
+const varGold='var(--gold)';
+
+function renderMiniResults(){
+  const div=document.getElementById('adm-mini-results');
+  if(!div)return;
+  let html='<h3 style="font-size:15px;font-weight:600;margin-bottom:14px">Current Standings</h3>';
+  POSITIONS.forEach(pos=>{
+    const cands=(CANDIDATES[pos.id]||[]).map(c=>({name:c.name,votes:VOTES[pos.id][c.id]||0})).sort((a,b)=>b.votes-a.votes);
+    const total=cands.reduce((s,c)=>s+c.votes,0);
+    html+=`<div style="background:var(--dark2);border:1px solid var(--border2);border-radius:12px;padding:16px;margin-bottom:12px">
+      <div style="font-size:13px;font-weight:600;color:var(--gold);margin-bottom:10px">${pos.icon} ${pos.label}</div>
+      ${cands.map((c,i)=>{
+        const pct=total>0?(c.votes/total*100).toFixed(1):'0.0';
+        return `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;${i===0?'font-weight:600':'color:var(--muted)'}"><span>${i===0?'👑 ':''}${c.name}</span><span>${pct}%</span></div>`;
+      }).join('')}
+    </div>`;
+  });
+  div.innerHTML=html;
+}
+
+function renderCandPanels(){
+  const div=document.getElementById('cand-panels');
+  if(!div)return;
+  div.innerHTML='';
+
+  POSITIONS.forEach(function(pos,pi){
+    const col=AV_COLORS[pi%AV_COLORS.length];
+    const cands=CANDIDATES[pos.id]||[];
+
+    const panel=document.createElement('div');
+    panel.className='cand-panel';
+
+    // heading
+    const h3=document.createElement('h3');
+    h3.innerHTML=pos.icon+' '+pos.label;
+    panel.appendChild(h3);
+
+    // list of existing candidates
+    const listDiv=document.createElement('div');
+    listDiv.id='cplist-'+pos.id;
+
+    if(cands.length===0){
+      const msg=document.createElement('p');
+      msg.style.cssText='color:var(--muted);font-size:13px;margin-bottom:10px';
+      msg.textContent='No candidates yet. Add one below.';
+      listDiv.appendChild(msg);
+    }
+
+    // build each candidate row using index so remove is always fresh
+    for(let i=0;i<cands.length;i++){
+      (function(idx){
+        const c=cands[idx];
+        const entry=document.createElement('div');
+        entry.className='cand-entry';
+
+        // photo circle
+        const thumb=document.createElement('div');
+        thumb.className='admin-thumb';
+        thumb.style.cssText='background:'+col+'22;color:'+col+';cursor:pointer;flex-shrink:0';
+        thumb.title='Click to set photo';
+
+        if(c.photo){
+          const img=document.createElement('img');
+          img.src=c.photo; img.alt=c.name;
+          img.onerror=function(){c.photo=null;renderCandPanels();};
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent=initials(c.name);
+        }
+        const ov=document.createElement('div');
+        ov.className='cam-overlay';ov.textContent='📷';
+        thumb.appendChild(ov);
+
+        // ── PHOTO: tap thumb → trigger global file input → save to this candidate ──
+        thumb.onclick = function(e){
+          e.stopPropagation();
+          // store reference to which candidate gets this photo
+          window._pendingPhotoCandidate = c;
+          var inp = document.getElementById('global-photo-input');
+          if(inp){ inp.value=''; inp.click(); }
+        };
+        entry.appendChild(thumb);
+
+        // name + info
+        const textDiv=document.createElement('div');
+        textDiv.style.flex='1';
+        const nameEl=document.createElement('div');
+        nameEl.className='cname';nameEl.textContent=c.name;
+        const infoEl=document.createElement('div');
+        infoEl.className='cinfo-text';infoEl.textContent=c.info;
+        textDiv.appendChild(nameEl);textDiv.appendChild(infoEl);
+        entry.appendChild(textDiv);
+
+        // remove button
+        const rmBtn=document.createElement('button');
+        rmBtn.type='button';
+        rmBtn.className='rm-btn';
+        rmBtn.textContent='✕ Remove';
+        rmBtn.onclick=function(e){
+          e.stopPropagation();
+          e.preventDefault();
+          CANDIDATES[pos.id].splice(idx,1);
+          delete VOTES[pos.id][c.id];
+          renderCandPanels();
+        };
+        entry.appendChild(rmBtn);
+        listDiv.appendChild(entry);
+      })(i);
+    }
+
+    panel.appendChild(listDiv);
+
+    // add new candidate row
+    const addRow=document.createElement('div');
+    addRow.className='add-row';
+
+    const nameIn=document.createElement('input');
+    nameIn.type='text';nameIn.placeholder='Full name';
+
+    const infoIn=document.createElement('input');
+    infoIn.type='text';infoIn.placeholder='Year · Subject (optional)';
+
+    const addBtn=document.createElement('button');
+    addBtn.type='button';
+    addBtn.textContent='+ Add';
+    addBtn.onclick=function(){
+      var name=nameIn.value.trim();
+      var info=infoIn.value.trim();
+      if(!name){alert('Please enter the candidate name.');return;}
+      var newId=pos.id+'_'+Date.now();
+      CANDIDATES[pos.id].push({id:newId,name:name,info:info||'—',photo:null});
+      VOTES[pos.id][newId]=0;
+      nameIn.value='';infoIn.value='';
+      renderCandPanels();
+    };
+
+    addRow.appendChild(nameIn);
+    addRow.appendChild(infoIn);
+    addRow.appendChild(addBtn);
+    panel.appendChild(addRow);
+    div.appendChild(panel);
+  });
+}
+
+
+function renderVotersTable(){
+  const tbody=document.getElementById('voters-tbody');
+  if(!tbody)return;
+  const rows=Object.entries(VOTERS);
+  if(rows.length===0){tbody.innerHTML='<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:20px">No students have logged in yet.</td></tr>';return;}
+  tbody.innerHTML=rows.map(([id,v])=>`
+    <tr>
+      <td style="font-family:monospace;font-size:12px">${id}</td>
+      <td><span class="gbadge ${v.group==='JHS'?'g-jhs':'g-pri'}">${v.group}</span></td>
+      <td style="color:var(--muted)">20${v.year}</td>
+      <td class="${v.voted?'v-yes':'v-no'}">${v.voted?'✅ Voted':'⬜ Pending'}</td>
+      <td style="color:var(--muted);font-size:12px">${v.time||'—'}</td>
+    </tr>`).join('');
+}
+
+function changeCredentials(){
+  var current = document.getElementById('creds-current').value;
+  var newUser  = document.getElementById('creds-newuser').value.trim();
+  var newPass  = document.getElementById('creds-newpass').value;
+  var confirm2 = document.getElementById('creds-confirm').value;
+  var ok  = document.getElementById('creds-ok');
+  var err = document.getElementById('creds-err');
+  ok.classList.remove('show'); err.classList.remove('show');
+
+  if(current !== ADMIN_PASS){
+    err.textContent = '❌ Current password is incorrect.';
+    err.classList.add('show'); return;
+  }
+  if(!newUser){
+    err.textContent = '❌ Username cannot be empty.';
+    err.classList.add('show'); return;
+  }
+  if(newPass.length < 6){
+    err.textContent = '❌ New password must be at least 6 characters.';
+    err.classList.add('show'); return;
+  }
+  if(newPass !== confirm2){
+    err.textContent = '❌ New passwords do not match.';
+    err.classList.add('show'); return;
+  }
+  ADMIN_USER = newUser;
+  ADMIN_PASS = newPass;
+  document.getElementById('creds-current').value='';
+  document.getElementById('creds-newuser').value='';
+  document.getElementById('creds-newpass').value='';
+  document.getElementById('creds-confirm').value='';
+  ok.textContent = '✅ Login credentials updated successfully! New username: ' + ADMIN_USER;
+  ok.classList.add('show');
+  // also update the hint on login page
+  var hint = document.querySelector('#page-admin-login p[style*="font-size:11px"]');
+  if(hint) hint.style.display='none';
+}
+
+function resetAll(){
+  POSITIONS.forEach(p=>{VOTES[p.id]={};(CANDIDATES[p.id]||[]).forEach(c=>VOTES[p.id][c.id]=0);});
+  Object.keys(VOTERS).forEach(k=>{VOTERS[k].voted=false;VOTERS[k].time=null;});
+  ACTIVE_SESSIONS.clear();
+  updateHomeStats();renderAdmin();
+  var btn=document.querySelector('[onclick="resetAll()"]');
+  if(btn){btn.textContent='✅ Votes Reset!';setTimeout(function(){btn.textContent='🗑 Reset All Votes';},2000);}
+}
+
+// ── INIT ──
+updateHomeStats();
+startCountdownEngine();
+</script>
+
+<script>
+// ══════════════════════════════════════════════
+//  GLOBAL PHOTO HANDLER
+// ══════════════════════════════════════════════
+function handleGlobalPhotoChange(evt){
+  var file = evt.target.files[0];
+  if(!file) return;
+  var candidate = window._pendingPhotoCandidate;
+  if(!candidate) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    candidate.photo = e.target.result;
+    window._pendingPhotoCandidate = null;
+    renderCandPanels();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ══════════════════════════════════════════════
+//  PWA MANIFEST — injected dynamically
+// ══════════════════════════════════════════════
+(function(){
+  var manifest = {
+    name: "FOSCO Electoral Commission",
+    short_name: "FOSCO E-Vote",
+    description: "Official Foso College of Education voting platform",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#0C1410",
+    theme_color: "#1A6B3C",
+    orientation: "portrait",
+    icons: [
+      {
+        src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFBNkIzQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwQzRBMjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojRThCRjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0M4OTczQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpbmUiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6cmdiYSgyNTUsMjU1LDI1NSwwLjEyKSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYmEoMjU1LDI1NSwyNTUsMCkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNCIgc3RkRGV2aWF0aW9uPSI4IiBmbG9vZC1jb2xvcj0icmdiYSgwLDAsMCwwLjQpIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIgZmlsbD0idXJsKCNiZykiLz4KCiAgPCEtLSBTaGluZSBvdmVybGF5IC0tPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgoKICA8IS0tIE91dGVyIGdvbGQgcmluZyBib3JkZXIgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iNDc2IiBoZWlnaHQ9IjQ3NiIgcng9Ijk2IiByeT0iOTYiCiAgICBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gSW5uZXIgZGVjb3JhdGl2ZSByaW5nIC0tPgogIDxyZWN0IHg9IjM4IiB5PSIzOCIgd2lkdGg9IjQzNiIgaGVpZ2h0PSI0MzYiIHJ4PSI4MCIgcnk9IjgwIgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4yIi8+CgogIDwhLS0gQmFsbG90IC8gc2hpZWxkIHNoYXBlIC0tPgogIDxwYXRoIGQ9Ik0yNTYgOTAgTDM0MCAxMjAgTDM0MCAyNjAgUTM0MCAzNDAgMjU2IDM5MCBRMTcyIDM0MCAxNzIgMjYwIEwxNzIgMTIwIFoiCiAgICBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgoKICA8IS0tIENoZWNrbWFyayBpbnNpZGUgc2hpZWxkIC0tPgogIDxwb2x5bGluZSBwb2ludHM9IjIxMCwyNDggMjQyLDI4MiAzMDIsMjA1IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjIyIgogICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KCiAgPCEtLSBGT1NDTyB0ZXh0IC0tPgogIDx0ZXh0IHg9IjI1NiIgeT0iNDQ4IgogICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIKICAgIGZvbnQtc2l6ZT0iNTgiIGZvbnQtd2VpZ2h0PSI3MDAiCiAgICBmaWxsPSJ1cmwoI2dvbGQpIgogICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgIGxldHRlci1zcGFjaW5nPSI2Ij5GT1NDTzwvdGV4dD4KCiAgPCEtLSBUaGluIGdvbGQgbGluZSB1bmRlciB0ZXh0IC0tPgogIDxsaW5lIHgxPSIxMzAiIHkxPSI0NjIiIHgyPSIzODIiIHkyPSI0NjIiCiAgICBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+CgogIDwhLS0gRS1WT1RFIHN1YnRleHQgLS0+CiAgPHRleHQgeD0iMjU2IiB5PSI0OTAiCiAgICBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIgogICAgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjQwMCIKICAgIGZpbGw9InJnYmEoMjMyLDE5MSwxMTQsMC43KSIKICAgIHRleHQtYW5jaG9yPSJtaWRkbGUiCiAgICBsZXR0ZXItc3BhY2luZz0iOCI+RS1WT1RFPC90ZXh0PgoKICA8IS0tIFNtYWxsIGRlY29yYXRpdmUgZG90cyAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNTYiIHI9IjUiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjM5MiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0idXJsKCNnb2xkKSIgb3BhY2l0eT0iMC4zIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNjgiIHI9IjQiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuMjUiLz4KPC9zdmc+Cg==",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      }
+    ]
+  };
+  var blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var el = document.getElementById('pwa-manifest');
+  if(el) el.href = url;
+})();
+
+// ══════════════════════════════════════════════
+//  SERVICE WORKER — offline support
+// ══════════════════════════════════════════════
+if('serviceWorker' in navigator){
+  var swCode = `
+    var CACHE = 'fosco-v1';
+    self.addEventListener('install', function(e){
+      self.skipWaiting();
+    });
+    self.addEventListener('fetch', function(e){
+      e.respondWith(
+        caches.match(e.request).then(function(r){
+          return r || fetch(e.request).catch(function(){
+            return new Response('Offline - please reconnect', {status:503});
+          });
+        })
+      );
+    });
+  `;
+  var swBlob = new Blob([swCode], {type:'application/javascript'});
+  var swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(function(){});
+}
+
+// ══════════════════════════════════════════════
+//  INSTALL PROMPT (Android Chrome)
+// ══════════════════════════════════════════════
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  var banner = document.getElementById('install-banner');
+  if(banner) banner.style.display = 'flex';
+});
+window.addEventListener('appinstalled', function(){
+  var banner = document.getElementById('install-banner');
+  if(banner) banner.style.display = 'none';
+  deferredPrompt = null;
+});
+function installPWA(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){deferredPrompt=null;});
+}
+
+// ══════════════════════════════════════════════
+//  SECURITY — DEVTOOLS DETECTION & LOCKDOWN
+// ══════════════════════════════════════════════
+var _securityLocked = false;
+
+function lockdownSecurity(){
+  if(_securityLocked) return;
+  _securityLocked = true;
+
+  // Clear current voter session immediately
+  if(typeof currentVoter !== 'undefined' && currentVoter){
+    if(typeof ACTIVE_SESSIONS !== 'undefined') ACTIVE_SESSIONS.clear();
+    currentVoter = null;
+    selections = {};
+  }
+
+  // Show lockdown overlay
+  var overlay = document.getElementById('security-overlay');
+  if(overlay) overlay.style.display = 'flex';
+
+  // Clear all page content after short delay
+  setTimeout(function(){
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+    var home = document.getElementById('page-home');
+    if(home) home.classList.add('active');
+  }, 3000);
+}
+
+// Method 1: window size trick — DevTools takes space, shrinks window
+var _devtoolsCheck = setInterval(function(){
+  var threshold = 160;
+  var widthDiff  = window.outerWidth  - window.innerWidth  > threshold;
+  var heightDiff = window.outerHeight - window.innerHeight > threshold;
+  if(widthDiff || heightDiff){
+    lockdownSecurity();
+  }
+}, 1000);
+
+// Method 2: removed (was printing to console)
+
+// Method 3: Block F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+document.addEventListener('keydown', function(e){
+  // F12
+  if(e.key === 'F12'){e.preventDefault();lockdownSecurity();return false;}
+  // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C
+  if(e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].indexOf(e.key) > -1){
+    e.preventDefault();lockdownSecurity();return false;
+  }
+  // Ctrl+U (view source)
+  if(e.ctrlKey && (e.key==='U'||e.key==='u')){e.preventDefault();return false;}
+  // Ctrl+S (save page)
+  if(e.ctrlKey && (e.key==='S'||e.key==='s')){e.preventDefault();return false;}
+});
+
+// Method 4: Disable right-click
+document.addEventListener('contextmenu', function(e){
+  e.preventDefault();
+  return false;
+});
+
+// Method 5: Disable text selection on ballot & voter chip
+document.addEventListener('selectstart', function(e){
+  var ballot = document.getElementById('page-ballot');
+  if(ballot && ballot.classList.contains('active')){
+    e.preventDefault();return false;
+  }
+});
+
+// Method 6: Disable copy on ballot page
+document.addEventListener('copy', function(e){
+  var ballot = document.getElementById('page-ballot');
+  if(ballot && ballot.classList.contains('active')){
+    e.preventDefault();
+    e.clipboardData && e.clipboardData.setData('text/plain','');
+    return false;
+  }
+});
+
+// Method 7: Disable paste on Student ID field during active session
+document.addEventListener('paste', function(e){
+  var ballot = document.getElementById('page-ballot');
+  if(ballot && ballot.classList.contains('active')){
+    e.preventDefault();return false;
+  }
+});
+
+// iOS Safari detection — show install hint
+(function(){
+  var ua = navigator.userAgent;
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var isSafari = /safari/i.test(ua) && !/chrome/i.test(ua);
+  var isStandalone = window.navigator.standalone === true;
+  if(isIOS && isSafari && !isStandalone){
+    setTimeout(function(){
+      var hint = document.getElementById('ios-hint');
+      if(hint) hint.style.display = 'block';
+    }, 3000);
+  }
+})();
+
+// Debugger trap — slows down anyone trying to step through code
+setInterval(function(){
+  (function(){
+    var start = performance.now();
+    debugger;
+    if(performance.now() - start > 100){
+      lockdownSecurity();
+    }
+  })();
+}, 3000);
+</script>
+</body>
+</html>
